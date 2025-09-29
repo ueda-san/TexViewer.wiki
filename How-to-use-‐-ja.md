@@ -113,5 +113,40 @@ HDR表示時にSDRな白をどの明るさで表示するか指定します。SD
 
 
 # 付録
+
 ## プラグインについての補足
+
+### MagickLoader
+
+(提出してからテストフライトで挙動確認)
+
+### RGBArrayLoader
+
+ヘッダーなしのRGB(A)配列を読み込みます。  
+デバッグで書き出したデータやバイナリエディタで作ったデータの表示に便利です。  
+ファイル名に 幅x高さ が含まれている必要があります。例えば test1x2.bin なら幅1、高さ2です。  
+ファイルサイズとピクセル数から1ピクセルのバイト数がわかるので  
+* 3,4 byte なら 8bit RGB(A)
+* 6,8 byte なら 16bit RGB(A)
+* 12,16 byte なら 32bit float RGB(A)
+
+として読み込みます。
+
+
 ## アルファブレンドに関する補足
+
+<img alt="RGB_gamma" src="https://github.com/user-attachments/assets/978b15d4-a6dd-46d7-b2bf-cf9c21e1f9df" width="20%"> RGBA(gamma) 
+<img alt="RGB_linear" src="https://github.com/user-attachments/assets/0def6b7f-58c9-4c8a-89d4-83ac3ed5c177" width="20%"> RGBA(linear)
+
+2つのスクリーンショットはどちらも上段が RGBA(ff,ff,ff,ff)、下段は RGBA(80,80,80,ff) です。(白色の例)  
+中段は RGBA(ff,ff,ff,80) なのですがどちらの色が正しいと思いますか？
+
+私は ff の 50% なら 80 と同じ色(左)になって欲しい気持ちなのですが、正しいのは右の方です。
+
+sRGBの 255(1.0) はリニアに変換しても1.0です。50% なら 128(0.5)。それをsRGBに戻すと 188(0.735) になるので 128(0.5) より明るくなるのです。
+他のビューアでは NVIDIA Texture Tool などがリニア空間、PVRTexTool や Compressonator はガンマ空間で変換しているようです。
+ちなみに Windows のフォトアプリだと 144(0.56) ぐらいで表示されて謎なのですがChatGPTに聞くとガンマ2.0で近似しているのではないかとの事でした。
+
+TexViewer では設定でアルファ値の扱いを「リニア空間 (正しい方法)」と「ガンマ空間 (一般的な方法)」から選べるようになっています。  
+(処理の都合上、ガンマ空間は近似計算になっているのでちょっと違うかも)
+
