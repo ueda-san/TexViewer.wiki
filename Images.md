@@ -1,6 +1,6 @@
 common:
 
-<img width="386" height="103" alt="CommandBar" src="https://github.com/user-attachments/assets/3513f45b-75f4-4788-98a3-aa4b7338a0eb" /> Command Bar
+<img width="193" height="51" alt="CommandBar" src="https://github.com/user-attachments/assets/3513f45b-75f4-4788-98a3-aa4b7338a0eb" /> Command Bar
 
 
 ***
