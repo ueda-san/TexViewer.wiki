@@ -1,7 +1,8 @@
 common:
 
 <img width="193" height="51" alt="CommandBar" src="https://github.com/user-attachments/assets/3513f45b-75f4-4788-98a3-aa4b7338a0eb" /> Command Bar
-
+<img width="151" height="107" alt="rgb_gamma" src="https://github.com/user-attachments/assets/978b15d4-a6dd-46d7-b2bf-cf9c21e1f9df" /> RGB(gamma)
+<img width="151" height="107" alt="rgb_linear" src="https://github.com/user-attachments/assets/0def6b7f-58c9-4c8a-89d4-83ac3ed5c177" /> RGB(linear)
 
 ***
 
