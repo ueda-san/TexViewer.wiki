@@ -7,7 +7,7 @@ Open the image in the following way
 * Select a file from Explorer, etc. and drop it into the TexVierer window
 * If TexViewer is set as the default app for the corresponding file extension, you can open the file by double-clicking it.
 * If the image is copied to the clipboard, you can paste it with Ctrl-V .
-* With an image open, pressing the left/right (or up/down) arrow keys will open images with the same extension in the directory sequentially.
+* With an image open, pressing the left/right arrow keys (or up/down, Ctrl-P/Ctrl-N) will open images with the same extension in the directory sequentially.
 
 ## Basic operation
 
@@ -32,29 +32,29 @@ Open the image in the following way
 <img alt="Resize" src="https://github.com/user-attachments/assets/dad6bd93-bb0b-450b-8c64-a529cd5c0b5a" width="10%"> 
 <img alt="ImageInfo" src="https://github.com/user-attachments/assets/ca3db2fa-7d7a-4a12-b9be-c71360857398" width="20%"> 
 
-* Color outside Image  
+* **Color outside Image**  
 Specify the color outside of the image.
-* Do not display checkerboard  
+* **Do not display checkerboard**  
 Display transparent areas using the color outside the image instead of a checkerboard pattern.
-* Resize image  
+* **Resize image**  
 Resize images by percentage or pixel count. You can choose whether to keep the aspect ratio and specify the scaling filter to use.
-* Rotate image  
+* **Rotate image**  
 Rotate the image clockwise by ninety degrees.
-* Flip image  
+* **Flip image**  
 Flip the image horizontally or vertically.
-* Image info  
+* **Image info**  
 Displays image information. It is divided into three blocks: general information at the top, plugin information used for loading, and system information.
-* Animation  
+* **Animation**  
 When opening an animated image, it stops/plays the animation. While paused, you can use the left/right arrow keys to advance frames. The title bar displays [Current Frame/Total Frames].
-* Crop selection area  
+* **Crop selection area**  
 Crop the range specified by the left button drag.
-* Mosaic selection area  
+* **Mosaic selection area**  
 Apply a mosaic to the range specified by the left button drag. The size of the mosaic can be changed on the settings screen.
-* Undo  
+* **Undo**  
 Undo edits such as cutting or flipping. If undo is possible, an asterisk (*) will appear after the filename in the title bar.
-* Open file  
+* **Open file**  
 Displays the file selection dialog. Multiple choices are also possible.
-* Save as  
+* **Save as**  
 Save the file with a name. If there is no plugin available to save with the specified extension, an error will occur.  
 When saving in a non-common format (other than png or jpeg), always verify that the file was saved correctly.
 
@@ -71,19 +71,19 @@ Plugins may cause variations in color tones. If any files display incorrectly, c
 → [Additional Notes on Plugins](#additional-notes-on-plugins)
 
 ## Settings
-<img alt="Settings" src="https://github.com/user-attachments/assets/1b8279c7-acd7-4ed0-9cfb-2687cf50b08d" width="20%"> 
+<img alt="Settings" src="https://github.com/user-attachments/assets/94a19bbb-b15e-49d9-b5b2-66b9b4ac75d9" width="20%"> 
 
-* Show tutorial screen on startup.  
+* **Show tutorial screen on startup.**  
 When launching the app without specifying an image, a simple operation guide screen will appear. (Turn it off once you get used to it.)
-* Large images are displayed in a reduced size.  
+* **Large images are displayed in a reduced size.**  
 Images larger than 80% of the screen will be scaled down to approximately 80% for display.
-* Preserve pixel edges when zooming  
+* **Preserve pixel edges when zooming**  
 No interpolation is performed during zooming. This is useful when you want to crop precisely or examine pixels in detail.
-* Display all Exif information  
+* **Display all Exif information**  
 Display all Exif information. By default, only the main items are displayed.
-* Size of Mosaic  
+* **Size of Mosaic**  
 Adjust the mosaic size. Smaller images are recommended for smaller values, while larger images are recommended for larger values.
-* Handle alpha values  
+* **Handle alpha values**  
 Select the alpha blending method → [Additional Notes on Alpha Blend](#additional-notes-on-alpha-blend)
     * Ignore  
     Treats alpha as 1.0
@@ -91,18 +91,17 @@ Select the alpha blending method → [Additional Notes on Alpha Blend](#addition
     Performs linear transformation before alpha compositing. While this is the correct method according to specifications, it may produce different results than common viewers.
     * Gamma space (popular way)  
     Performs alpha compositing before linear transformation. Many viewers appear to display using this method.
-* Texture flipped vertically on load.  
+* **Texture flipped vertically on load.**  
 When handling upside-down textures due to drawing programs or authoring tools, check the extension you want to flip to load them upside-down. If the file contains upside-down information (like the basis or ktx2), it will display correctly without needing this check.
 
-HDR Settings
+HDR Settings (When using an HDR display)
 
-* Display max Luminance  
-Specify the maximum brightness for the display. If automatic detection fails to obtain the correct setting, select it from the dropdown menu.
-* Reference white level  
-Specifies the brightness level for displaying SDR white during HDR display. The standard value is 100 for SDR monitors and 200 for HDR monitors.
-* Tone map type  
+* **Display max Luminance**  
+Specify the maximum brightness for the display. If automatic detection fails to obtain the correct setting, select it from the dropdown menu.  
+(In my environment, I sometimes encountered strange values until I restarted the PC after changing the display settings.)
+* **Tone map type**  
 Select a tone mapping algorithm. Choose according to your preference.
-* Exposure compensation  
+* **Exposure compensation**  
 If the image is too dark or too bright, you can adjust the exposure. Click the header to reset it to +-0.
 
 # Appendix
@@ -110,7 +109,9 @@ If the image is too dark or too bright, you can adjust the exposure. Click the h
 ## Additional Notes on Plugins
 
 ### MagickLoader
-(提出してからテストフライトで挙動確認)
+ImageMagick can read over 100 supported formats, though external programs may be required.  
+For example, GhostScript is needed to read ps and pdf files, and JXRDecApp.exe is required to read JpegXR files.  
+For details, please refer to https://imagemagick.org/script/formats.php.
 
 ### RGBArray Loader
 Reads RGB(A) arrays without headers.  
