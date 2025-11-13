@@ -4,7 +4,7 @@
 
 Open the image in the following way
 * "Open File" in the context menu of the right-click
-* Select a file from Explorer, etc. and drop it into the TexVierer window
+* Select a file from Explorer, etc. and drop it into the TexViewer window
 * If TexViewer is set as the default app for the corresponding file extension, you can open the file by double-clicking it.
 * If the image is copied to the clipboard, you can paste it with Ctrl-V .
 * With an image open, pressing the left/right arrow keys (or up/down, Ctrl-P/Ctrl-N) will open images with the same extension in the directory sequentially.
